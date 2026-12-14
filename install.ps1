@@ -7,6 +7,9 @@ New-Item -ItemType Directory -Force -Path $libsDir | Out-Null
 
 if (!(Get-Command gcc -ErrorAction SilentlyContinue)) {
     Write-Host "GCC compiler not found. Installing GCC automatically..." -ForegroundColor Yellow
+    # Ververs het PATH direct na installatie van GCC
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+
     winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT --accept-source-agreements --accept-package-agreements
 }
 
